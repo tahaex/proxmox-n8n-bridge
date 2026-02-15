@@ -1,0 +1,75 @@
+{
+    "name": "Proxmox Auto-Healing",
+    "nodes": [
+        {
+            "parameters": {
+                "httpMethod": "POST",
+                "path": "webhook-test",
+                "options": {}
+            },
+            "id": "7d9f2b1a-0e4c-4d5f-9a1b-2c3d4e5f6a9b",
+            "name": "Webhook Trigger",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 1,
+            "position": [
+                460,
+                240
+            ]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "http://192.168.1.100:8000/api/vm/action",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "X-API-Key",
+                            "value": "netics-secret-key-change-me"
+                        },
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "bodyParameters": {
+                    "parameters": [
+                        {
+                            "name": "vmid",
+                            "value": "105"
+                        },
+                        {
+                            "name": "action",
+                            "value": "reboot"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "id": "8e0a1c2d-3b4e-5f6a-7b8c-9a0b1c2d3e4f",
+            "name": "Restart VM",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.1,
+            "position": [
+                680,
+                240
+            ]
+        }
+    ],
+    "pinData": {},
+    "connections": {
+        "Webhook Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Restart VM",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    }
+}
